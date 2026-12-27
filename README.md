@@ -15,6 +15,14 @@ configs:
     path: extract/private/holdout.csv
 ---
 
+<!-- dataset-factory:links -->
+**Dataset Factory · v-7cd8d13170016748**
+
+[Dataset website](https://earino.github.io/factory-ew-home-resale-36m/versions/v-7cd8d13170016748/) · [GitHub release](https://github.com/earino/factory-ew-home-resale-36m/releases/tag/v-7cd8d13170016748) · [Hugging Face](https://huggingface.co/datasets/earino/factory-ew-home-resale-36m/tree/v-7cd8d13170016748) · [Catalogue](https://earino.github.io/dataset-factory-site/)
+
+Artifact: 974fd4b2abd268194473fd2722b44027669223ac48f40befc5cb85642ec5b9e8
+<!-- /dataset-factory:links -->
+
 # Will a home that has just sold in England and Wales be sold again within 36 months? Forward turnover prediction from HM Land Registry Price Paid Data
 
 Will a residential property that has just been sold in England or Wales be sold again within 36 months?
