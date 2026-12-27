@@ -1,0 +1,46 @@
+{
+  "name": "ew-home-resale-36m",
+  "description": "Will a residential property that has just been sold in England or Wales be sold again within 36 months?",
+  "target": "resold_within_36m",
+  "positive_label": 1,
+  "id_columns": [
+    "transaction_id"
+  ],
+  "columns": [
+    "transaction_id",
+    "date_of_transfer",
+    "price",
+    "property_type",
+    "new_build",
+    "tenure",
+    "transfer_month",
+    "price_to_trailing_type_median",
+    "trailing_type_price_trend",
+    "resold_within_36m"
+  ],
+  "rows": {
+    "train": 1679780,
+    "eval": 901351,
+    "holdout": 328205
+  },
+  "positive_rate": {
+    "train": 0.08161247306194859,
+    "eval": 0.055739661907514386,
+    "holdout": 0.06062369555613108
+  },
+  "split": {
+    "eval": {
+      "end": "2023-01-01T00:00:00.000",
+      "start": "2022-01-01T00:00:00.000"
+    },
+    "holdout": {
+      "end": "2023-07-01T00:00:00.000",
+      "start": "2023-01-01T00:00:00.000"
+    },
+    "train": {
+      "end": "2020-01-01T00:00:00.000",
+      "start": "2018-01-01T00:00:00.000"
+    }
+  },
+  "split_description": "Fixed chronological boundaries on the index Date of Transfer: train 2018-01-01 to 2019-12-31; eval 2022-01-01 to 2022-12-31; holdout 2023-01-01 to 2023-06-30. 2020-2021 index sales are excluded by rule. No property contributes more than one row per split, and every feature is either on the index record or built from earlier months' national aggregates, so no train label can reach an eval or holdout row; no additional embargo is needed. The latest label window closes on 2026-06-30, inside the October-2026 vintage."
+}

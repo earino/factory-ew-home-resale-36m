@@ -1,0 +1,314 @@
+{
+  "carry_columns": [
+    "date_of_transfer"
+  ],
+  "contract": {
+    "limitations": [
+      "Current-vintage retrospective construction: the yearly PPD files are monthly-updated snapshots, so historical rows include later corrections and late registrations and do not prove what an operational system saw at prediction time.",
+      "The 36-month label requires repeated sales; registration lag can cause a true later sale to be absent from the vintage. The builder checks that the release extends through every included row horizon before treating absence as a 0.",
+      "label_source_columns now names only the withheld address fields used to resolve later sales of the same property. The label also depends on the future records' Date of Transfer, which is never shipped; the shipped date_of_transfer column is the index sale's own completion date, that is, the prediction instant and the conservative day-cluster event key, so it is carried as a non-feature column and is not a label source.",
+      "Property identity is a normalised Postcode + PAON + SAON string, not a stable identifier; conversions, renumbering, missing SAON and mis-keyed addresses create false matches and missed matches.",
+      "PPD excludes sales not for value, right-to-buy discounts, transfers between parties, compulsory purchase and leases of seven years or less, so the population is not all housing transactions.",
+      "The address fields are used only internally for matching and are withheld from the release because the OGL does not cover the embedded Royal Mail and Ordnance Survey address rights.",
+      "2020-2021 index sales are excluded by the frozen rule, so eval and holdout straddle the pandemic and their label windows overlap the 2021-2022 boom and 2022-2023 slowdown.",
+      "Only the 16 documented transaction fields are available after withholding addresses; there is no floor area, room count, condition or energy rating, so attainable signal is weak.",
+      "England and Wales only; Scotland and Northern Ireland keep separate registers.",
+      "Category B records exist in the source and are counted, but they are excluded from the index population; any available PPD record is used only for the prior-sale and later-sale matching lookups.",
+      "Trailing national medians use Category A PPD prices only; rare property types or early months can leave a feature missing rather than zero."
+    ]
+  },
+  "evaluation_contract": {
+    "access": "isolated_rows",
+    "cross_row_audit": {
+      "auxiliary_files_review": "Only public/train.csv, public/eval.csv and private/holdout.csv are written; no address columns, property keys or answer scaffolds are shipped.",
+      "probes": [],
+      "rationale": "The label needs repeated sales of the same property, so construction matches on the publisher address fields internally, but released rows contain only OGL-covered transaction fields, the withheld matching keys stay out of every CSV, and the single date column shipped is the index completion date used as the prediction instant."
+    },
+    "feature_evidence": {
+      "date_of_transfer": {
+        "availability": "Recorded on the transfer deed and present on every fetched row; this is the index completion date and the prediction instant, carried as a non-feature time column, not an outcome field.",
+        "source": "https://www.gov.uk/guidance/about-the-price-paid-data",
+        "status": "verified"
+      },
+      "new_build": {
+        "availability": "Captured for the same transaction at registration as old_new Y or N.",
+        "source": "https://www.gov.uk/guidance/about-the-price-paid-data",
+        "status": "verified"
+      },
+      "price": {
+        "availability": "Recorded on the transfer deed at completion and present on the index row.",
+        "source": "https://www.gov.uk/guidance/about-the-price-paid-data",
+        "status": "verified"
+      },
+      "price_to_trailing_type_median": {
+        "availability": "Constructed from Category A PPD prices dated before the index month; the current-vintage snapshot does not prove an operational system had the same historical file at prediction time.",
+        "source": "https://www.gov.uk/guidance/about-the-price-paid-data",
+        "status": "assumed"
+      },
+      "property_type": {
+        "availability": "Captured for the same transaction at registration and present on the index row.",
+        "source": "https://www.gov.uk/guidance/about-the-price-paid-data",
+        "status": "verified"
+      },
+      "tenure": {
+        "availability": "Captured for the same transaction at registration as duration F, L or U.",
+        "source": "https://www.gov.uk/guidance/about-the-price-paid-data",
+        "status": "verified"
+      },
+      "trailing_type_price_trend": {
+        "availability": "Constructed from Category A PPD prices dated before the index month; the current-vintage snapshot does not prove an operational system had the same historical file at prediction time.",
+        "source": "https://www.gov.uk/guidance/about-the-price-paid-data",
+        "status": "assumed"
+      },
+      "transaction_id": {
+        "availability": "Assigned by HM Land Registry to each PPD transaction and present on every fetched row; it is the stable row identifier.",
+        "source": "https://www.gov.uk/guidance/about-the-price-paid-data",
+        "status": "verified"
+      },
+      "transfer_month": {
+        "availability": "Derived from date_of_transfer as month-of-year 1-12.",
+        "source": "https://www.gov.uk/guidance/about-the-price-paid-data",
+        "status": "verified"
+      }
+    },
+    "limitations": [
+      "Current-vintage retrospective construction: the yearly PPD files are monthly-updated snapshots, so historical rows include later corrections and late registrations and do not prove what an operational system saw at prediction time.",
+      "The 36-month label requires repeated sales; registration lag can cause a true later sale to be absent from the vintage. The builder checks that the release extends through every included row horizon before treating absence as a 0.",
+      "label_source_columns now names only the withheld address fields used to resolve later sales of the same property. The label also depends on the future records' Date of Transfer, which is never shipped; the shipped date_of_transfer column is the index sale's own completion date, that is, the prediction instant and the conservative day-cluster event key, so it is carried as a non-feature column and is not a label source.",
+      "Property identity is a normalised Postcode + PAON + SAON string, not a stable identifier; conversions of houses into flats, renumbering and mis-keyed addresses create both false matches and missed matches.",
+      "PPD excludes sales not for value, right-to-buy discounts, transfers between parties (for example on divorce), compulsory purchase and leases of seven years or less, so the population is not all housing transactions.",
+      "2020-2021 index sales are excluded by design, so eval and holdout straddle the pandemic; their 36-month label windows still overlap the 2021-2022 boom and the 2022-2023 slowdown.",
+      "A zero can mean the property did not sell or that a later sale had not been lodged by the release vintage; registration lag under-counts resales in the most recent label windows.",
+      "Current-vintage retrospective construction: the yearly files are monthly-updated snapshots, so historical rows reflect later corrections and late registrations and do not demonstrate what an operational system saw at the time.",
+      "The Royal Mail and Ordnance Survey address fields are used only for internal matching and are never redistributed; anyone rebuilding the dataset must obtain their own copy of PPD and rely on the separate permission for personal or non-commercial use.",
+      "England and Wales only; Scotland and Northern Ireland keep separate registers, so results do not transfer."
+    ],
+    "selection": {
+      "evidence": "Rows are index sales selected only by Date of Transfer inside fixed half-open windows; all features are on the index transaction or are national type medians computed from PPD sales dated before the index month. The holdout is not used to choose features, thresholds or splits.",
+      "kind": "prediction_time"
+    },
+    "training_label_timing": "unverified",
+    "use": "retrospective_research",
+    "vintage": {
+      "evidence": "The HM Land Registry yearly Price Paid Data files are current-vintage releases updated monthly; the publisher describes them as transactions received for the period, so historical rows can reflect later corrections and late registrations rather than an as-of snapshot.",
+      "kind": "current_snapshot"
+    }
+  },
+  "event_key_column": "date_of_transfer",
+  "external_threshold": {
+    "source": "Frozen task definition, not fitted on rows",
+    "unit": "months",
+    "value": 36
+  },
+  "features": [
+    "price",
+    "property_type",
+    "new_build",
+    "tenure",
+    "transfer_month",
+    "price_to_trailing_type_median",
+    "trailing_type_price_trend"
+  ],
+  "features_documented_at": "prediction_time",
+  "id_columns": [
+    "transaction_id"
+  ],
+  "label_source_columns": [
+    "postcode",
+    "paon",
+    "saon"
+  ],
+  "measurements": [
+    {
+      "column": "price",
+      "frame": "Sale price on the transfer deed for the index transaction.",
+      "unit": "GBP"
+    },
+    {
+      "column": "price_to_trailing_type_median",
+      "frame": "Index price divided by national median Category A price for the same property_type over the 12 months ending the month before the index month.",
+      "unit": "ratio"
+    },
+    {
+      "column": "trailing_type_price_trend",
+      "frame": "Current 12-month type-specific national median divided by the previous 12-month median, minus 1.",
+      "unit": "ratio"
+    }
+  ],
+  "name": "ew-home-resale-36m",
+  "positive_label": 1,
+  "post_hoc_columns": [
+    "postcode",
+    "paon",
+    "saon"
+  ],
+  "selection": {
+    "evidence": "Rows are index sales selected only by Date of Transfer inside fixed windows; all features are on the index transaction or are national type medians computed from PPD sales dated before the index month. The holdout is not used to choose features, thresholds or splits.",
+    "kind": "prediction_time"
+  },
+  "split_windows": {
+    "eval": {
+      "end": "2023-01-01T00:00:00.000",
+      "start": "2022-01-01T00:00:00.000"
+    },
+    "holdout": {
+      "end": "2023-07-01T00:00:00.000",
+      "start": "2023-01-01T00:00:00.000"
+    },
+    "train": {
+      "end": "2020-01-01T00:00:00.000",
+      "start": "2018-01-01T00:00:00.000"
+    }
+  },
+  "splits": {
+    "train": "public/train.csv",
+    "eval": "public/eval.csv",
+    "holdout": "private/holdout.csv"
+  },
+  "target": "resold_within_36m",
+  "task": {
+    "features": [
+      {
+        "availability": "Recorded on the transfer deed at completion, which is the decision instant.",
+        "evidence_url": "https://www.gov.uk/guidance/about-the-price-paid-data",
+        "meaning": "Sale price stated on the transfer deed in GBP, shipped as an integer amount.",
+        "name": "price"
+      },
+      {
+        "availability": "Captured for the same transaction at registration and present on the index record.",
+        "evidence_url": "https://www.gov.uk/guidance/about-the-price-paid-data",
+        "meaning": "Publisher code D detached, S semi-detached, T terraced, F flat or maisonette, O other.",
+        "name": "property_type"
+      },
+      {
+        "availability": "Captured for the same transaction at registration.",
+        "evidence_url": "https://www.gov.uk/guidance/about-the-price-paid-data",
+        "meaning": "1 when the publisher old_new flag is Y (newly built at this sale), 0 when N (established building).",
+        "name": "new_build"
+      },
+      {
+        "availability": "Captured for the same transaction at registration.",
+        "evidence_url": "https://www.gov.uk/guidance/about-the-price-paid-data",
+        "meaning": "Publisher duration code F freehold, L leasehold, U unknown.",
+        "name": "tenure"
+      },
+      {
+        "availability": "Derived from the index Date of Transfer, which is known at prediction time.",
+        "evidence_url": "https://www.gov.uk/guidance/about-the-price-paid-data",
+        "meaning": "Month of year 1-12 of the Date of Transfer, used as a calendar-seasonality control; the full index date remains in the carried date_of_transfer column.",
+        "name": "transfer_month"
+      },
+      {
+        "availability": "Constructed retrospectively from PPD sales dated before the index month; the current-vintage snapshot does not prove an operational system had the same historical file at prediction time.",
+        "evidence_url": "https://www.gov.uk/guidance/about-the-price-paid-data",
+        "meaning": "Index sale price divided by the national median Category A price for the same property_type over the 12 months ending the month before the index month. NaN when no usable prior median exists; missing is not zero.",
+        "name": "price_to_trailing_type_median"
+      },
+      {
+        "availability": "Constructed retrospectively from PPD sales dated before the index month; the current-vintage snapshot does not prove an operational system had the same historical file at prediction time.",
+        "evidence_url": "https://www.gov.uk/guidance/about-the-price-paid-data",
+        "meaning": "Current 12-month type-specific national median divided by the previous 12-month median, minus 1, with both windows ending before the index month. NaN when a full prior window is unavailable; missing is not zero.",
+        "name": "trailing_type_price_trend"
+      }
+    ],
+    "outcome_horizon": "36 months from the index completion date, with an inclusive end date.",
+    "population": "Category A (Standard Price Paid) PPD transactions in England and Wales whose Date of Transfer lies in the fixed train window 2018-01-01 to 2019-12-31, eval window 2022-01-01 to 2022-12-31, or holdout window 2023-01-01 to 2023-06-30; 2020-2021 index sales are excluded by rule. A row is the earliest eligible sale per normalised property key (upper-cased collapsed Postcode + PAON + optional SAON) within each split, after excluding any candidate with any PPD record for the same key in the 180 days before its transfer date. Postcode and PAON must be present. The label is 1 only if a later PPD record for the same key has a transfer date strictly after the index date and on or before the index date plus 36 months; otherwise 0 only when the release vintage covers the full horizon.",
+    "prediction_time": "The Date of Transfer (completion) of the index sale, shipped as the carried date_of_transfer time column. Only fields on that single transaction record plus national property-type medians computed from PPD sales dated before the first day of the index month are used.",
+    "question": "Will a residential property that has just been sold in England or Wales be sold again within 36 months?",
+    "simple_references": "Persistence is undefined for a one-off sale, so the controls are the property-type x tenure x calendar-month resale base rate, a price-decile x property-type base rate, and the overall 36-month resale rate. Any model must be compared against all three.",
+    "usefulness": "The label is not recorded anywhere: it requires resolving repeated sales of the same address and treating resale as a holding-period hazard. Turnover drives voluntary mortgage prepayment, stamp-duty receipts and local housing-supply monitoring, and the available predictors are deliberately weak, so the task tests whether transaction attributes and market context beat simple base rates rather than copying a column."
+  },
+  "time_column": "date_of_transfer",
+  "timing": {
+    "features": {
+      "period": null,
+      "published_days_after_period_end": null,
+      "source_kind": "administrative_record"
+    },
+    "observations": [],
+    "prediction_instant": {
+      "citation": "The PPD Date of Transfer is the completion date on the transfer deed; no separate publication instant is used.",
+      "days_after_period_end": null,
+      "kind": "event",
+      "period": null
+    },
+    "row_selection": {
+      "fields": [
+        "date_of_transfer",
+        "ppd_category",
+        "postcode",
+        "paon",
+        "saon",
+        "transaction_id"
+      ],
+      "rule": "Keep Category A transactions in the fixed half-open split windows; require postcode and PAON; form the normalised property key; exclude any candidate with any PPD record for the same key in the prior 180 days; keep the earliest eligible sale per key per split. Outcome labels use later records up to 36 months, and no later record ships. This is an event-time record filter, not a claim that the historical snapshot was available operationally."
+    }
+  },
+  "vintage": {
+    "evidence": "The HM Land Registry yearly Price Paid Data files are current-vintage releases updated monthly; the publisher describes them as transactions received for the period, so historical rows can reflect later corrections and late registrations rather than an as-of snapshot.",
+    "kind": "current_snapshot"
+  },
+  "unit_validation": {
+    "checks": 1,
+    "mismatches": 0,
+    "source": "source-checks.json: unit checks",
+    "evidence_sha256": "0a28adad93c5c29a3beebc2d8ffbbc8ef8167152ce22817362f2584a507b4442"
+  },
+  "expected_duplicate_ids": 0,
+  "positive_events": {
+    "train": {
+      "positives": 137091,
+      "distinct_events": 649
+    },
+    "eval": {
+      "positives": 50241,
+      "distinct_events": 332
+    },
+    "holdout": {
+      "positives": 19897,
+      "distinct_events": 164
+    }
+  },
+  "adversarial_battery": {
+    "version": "1.0.0",
+    "ok": true,
+    "input_digest": "fd35a3ff81783a6eeccfaffb6401f2fa6658b88b38203a213c4111e4391fb2a3",
+    "code": {
+      "artifact_scrub.py": "8c663253e691a7b8751f9c853b40a3752a833360caafb1ea8e8f534e64af4b68",
+      "leakage_battery.py": "adbf7ee0aca0012b78cc1f1e4aeb968a23717cae30f66a02e080215e75f830e3",
+      "recovery_recipes.py": "f64c542fcda232169c95ace17421b45275194b934938c0ea4c9b68e6f844ad0e"
+    },
+    "freeze_sha256": "70d4fe5c2bef9363490e14b7a541af99fa4a0923989ea956be68082e1d8b5cc7",
+    "all_results_sha256": "96ab4f308142b323037f7e46920080a36fd8c33b178b48acdad3b1253ff99010",
+    "detail_files": {
+      "results-0000.jsonl": {
+        "sha256": "88e04f28bd61d80bdd0a1ea75bfb3ee1b7da8c0ebfad2ad7bc9aee98e8a81888",
+        "bytes": 48931
+      }
+    },
+    "exact": [],
+    "failures": [],
+    "flags": [],
+    "flag_count": 0,
+    "attempted": {
+      "statistical": 236,
+      "supervised": 180
+    },
+    "constant_or_uncovered": {
+      "statistical": 121,
+      "supervised": 109
+    },
+    "scope": {
+      "donors": [
+        "self",
+        "all"
+      ],
+      "exploratory_keys": 8,
+      "exploratory_operands": 8,
+      "max_columns": 128,
+      "scored_labels_read": false,
+      "tokens_per_column": 80,
+      "train_labels": "supervised controls only"
+    }
+  }
+}

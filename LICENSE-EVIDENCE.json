@@ -1,0 +1,13 @@
+{
+  "ok": true,
+  "terms_url": "https://www.gov.uk/government/statistical-data-sets/price-paid-data-downloads",
+  "terms_sha256": "b4ba81ffd424c73882ce52047d238a97f998e6f38ffbc0be998171ff0c1ae534",
+  "terms_origin": "live fetch",
+  "documentation_url": "https://www.gov.uk/guidance/about-the-price-paid-data",
+  "documentation_sha256": "497d1a9e0bb38a03941a43663addd827d316ca49f3864d8e82584fec16917c4e",
+  "documentation_captured": true,
+  "quoted_excerpt": "Under the OGL, HM Land Registry permits you to use the Price Paid Data for commercial or non-commercial purposes.",
+  "excerpt_found": true,
+  "excerpt_match": "contiguous",
+  "scope": "Captured publisher bytes and quote presence; semantic applicability reviewed separately"
+}

@@ -1,0 +1,167 @@
+{
+  "checks": [
+    {
+      "check": "pp-2018 first data row shape",
+      "observed": "16 fields; starts \"{79A74E21-D11E-1289-E053-6B04A8C01627}\",\"770000\",\"2018-09-25 00:00\",\"SK7 1AR\",\"D\",\"N\",\"F\",\"5\",\"\",\"OAK MEADOW\",\"BRAMHALL\",\"STOCKPORT\",\"STOCKPORT\",\"GREATER MANCHESTER\",\"A\",\"A\"",
+      "expected": "16 fields matching the documented headerless PPD layout",
+      "passed": true
+    },
+    {
+      "check": "category counts",
+      "observed": "A 9058155; B 1696981; other 0",
+      "expected": "ppd_category is A or B; A is required and B is recorded but not fatal",
+      "passed": true
+    },
+    {
+      "check": "date_of_transfer parse",
+      "observed": "unparseable nonempty dates 0",
+      "expected": "zero unparseable Date of Transfer values",
+      "passed": true
+    },
+    {
+      "check": "excluded 2020-2021 index sales",
+      "observed": "Category A window rows in 2020-2021 0",
+      "expected": "frozen rule excludes these index sales; count recorded only",
+      "passed": true
+    },
+    {
+      "check": "property key availability",
+      "observed": "Category A window rows missing postcode or PAON 405",
+      "expected": "population requires postcode and PAON; these rows are excluded by rule",
+      "passed": true
+    },
+    {
+      "check": "included price values",
+      "observed": "Category A window rows with null or nonpositive price 0",
+      "expected": "price is a positive GBP amount on every included row",
+      "passed": true
+    },
+    {
+      "check": "transaction_id uniqueness",
+      "observed": "0 duplicate transaction_id values",
+      "expected": "transaction_id is the stable row ID and must be unique",
+      "passed": true
+    },
+    {
+      "check": "included property_type values",
+      "observed": "counts S 851591; T 806081; D 758349; F 544235",
+      "expected": "values in D, F, O, S, T per publisher field table",
+      "passed": true
+    },
+    {
+      "check": "included old_new values",
+      "observed": "counts N 2576434; Y 383822",
+      "expected": "values in N, Y per publisher field table",
+      "passed": true
+    },
+    {
+      "check": "included duration values",
+      "observed": "counts F 2277486; L 682770",
+      "expected": "values in F, L, U per publisher field table",
+      "passed": true
+    },
+    {
+      "check": "label horizon coverage",
+      "observed": "max included horizon end 2026-06-30; max observed transfer date 2026-10-30",
+      "expected": "the release vintage must extend through every included 36-month horizon so absence can be a true 0",
+      "passed": true
+    },
+    {
+      "check": "one row per property per split",
+      "observed": "0 duplicate split-key rows",
+      "expected": "at most one row per normalised property key in each split",
+      "passed": true
+    },
+    {
+      "check": "output columns",
+      "observed": "['transaction_id', 'date_of_transfer', 'price', 'property_type', 'new_build', 'tenure', 'transfer_month', 'price_to_trailing_type_median', 'trailing_type_price_trend', 'resold_within_36m']",
+      "expected": "['transaction_id', 'date_of_transfer', 'price', 'property_type', 'new_build', 'tenure', 'transfer_month', 'price_to_trailing_type_median', 'trailing_type_price_trend', 'resold_within_36m']",
+      "passed": true
+    },
+    {
+      "check": "withheld column postcode absent",
+      "observed": "False",
+      "expected": "address columns and internal property key are withheld",
+      "passed": true
+    },
+    {
+      "check": "withheld column paon absent",
+      "observed": "False",
+      "expected": "address columns and internal property key are withheld",
+      "passed": true
+    },
+    {
+      "check": "withheld column saon absent",
+      "observed": "False",
+      "expected": "address columns and internal property key are withheld",
+      "passed": true
+    },
+    {
+      "check": "withheld column key absent",
+      "observed": "False",
+      "expected": "address columns and internal property key are withheld",
+      "passed": true
+    },
+    {
+      "check": "target values",
+      "observed": "unique [0, 1]",
+      "expected": "target is binary 0 or 1 with no missing values",
+      "passed": true
+    },
+    {
+      "check": "split row counts",
+      "observed": "train 1679780; eval 901351; holdout 328205",
+      "expected": "each fixed split window has at least one included row",
+      "passed": true
+    },
+    {
+      "check": "feature nonempty price",
+      "observed": "2909336 non-null of 2909336",
+      "expected": "declared feature has at least one non-null value; missing values remain missing, not zero",
+      "passed": true
+    },
+    {
+      "check": "feature nonempty property_type",
+      "observed": "2909336 non-null of 2909336",
+      "expected": "declared feature has at least one non-null value; missing values remain missing, not zero",
+      "passed": true
+    },
+    {
+      "check": "feature nonempty new_build",
+      "observed": "2909336 non-null of 2909336",
+      "expected": "declared feature has at least one non-null value; missing values remain missing, not zero",
+      "passed": true
+    },
+    {
+      "check": "feature nonempty tenure",
+      "observed": "2909336 non-null of 2909336",
+      "expected": "declared feature has at least one non-null value; missing values remain missing, not zero",
+      "passed": true
+    },
+    {
+      "check": "feature nonempty transfer_month",
+      "observed": "2909336 non-null of 2909336",
+      "expected": "declared feature has at least one non-null value; missing values remain missing, not zero",
+      "passed": true
+    },
+    {
+      "check": "feature nonempty price_to_trailing_type_median",
+      "observed": "2909336 non-null of 2909336",
+      "expected": "declared feature has at least one non-null value; missing values remain missing, not zero",
+      "passed": true
+    },
+    {
+      "check": "feature nonempty trailing_type_price_trend",
+      "observed": "2909336 non-null of 2909336",
+      "expected": "declared feature has at least one non-null value; missing values remain missing, not zero",
+      "passed": true
+    },
+    {
+      "check": "36-month label horizon unit",
+      "observed": "max included holdout horizon end 2026-06-30",
+      "expected": "frozen holdout ends 2023-06-30, so the 36-month horizon ends no later than 2026-06-30",
+      "passed": true,
+      "kind": "unit"
+    }
+  ]
+}

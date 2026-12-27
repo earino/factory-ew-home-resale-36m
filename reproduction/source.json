@@ -1,0 +1,135 @@
+{
+  "construction": {
+    "access_recipe": "Download HM Land Registry Price Paid Data yearly CSVs pp-2016.csv through pp-2026.csv from https://price-paid-data.publicdata.landregistry.gov.uk/ directly with no account or key. Read each file with the explicit 16-column list transaction_id, price, date_of_transfer, postcode, property_type, old_new, duration, paon, saon, street, locality, town_city, district, county, ppd_category, record_status because the files carry no header; the observed first row of pp-2018.csv has exactly 16 quoted comma-separated fields and no header line, consistent with that layout. Category A is the index population; keep any available PPD category for the 180-day prior and 36-month later-sale lookups. Build the normalised key as upper-cased collapsed Postcode + PAON + optional SAON, require postcode and PAON, and withhold all address fields from the release, shipping date_of_transfer only as the carried prediction-time column. Use Category A prices dated before the index month for the national trailing medians. The 2016 and 2017 files are needed for the 2018 trailing medians, and the 2020, 2021 and 2024 through 2026 files are needed for labels and causal market aggregates.",
+    "expected_size": "Estimated, not observed: the four yearly CSVs total roughly 600 MB at the sizes listed by the publisher (2018 176 MB, 2019 172 MB, 2022 183 MB, 2023 73 MB), about 3 million Category A transaction rows, reducing to roughly 2.8 million one-row-per-property-per-window index records \u2014 about 1.9 million in the 2018-2019 training window, 0.95 million in the 2022 eval window and 0.45 million in the 2023 holdout window.",
+    "format": "Comma-separated values, one row per transaction, no header row, 16 columns, published per calendar year.",
+    "source_examples": "Documented value checks: ppd_category is 'A' or 'B'; property_type in {D,S,T,F,O}; old_new in {Y,N}; duration typically {F,L,U}. The field table states 'D = Detached, S = Semi-Detached, T = Terraced, F = Flats/Maisonettes, O = Other' and 'B = Additional Price Paid entry including transfers under a power of sale/repossessions, buy-to-lets ... and sales where the property type is classed as Other'. Sizing sanity check: the publisher states yearly files range from 115 MB to 230 MB, consistent with roughly a million rows per year."
+  },
+  "dataset_id": "ew-home-resale-36m",
+  "evidence": [
+    {
+      "claim": "Price Paid Data is published under the Open Government Licence v3.0 and reuse is permitted commercially and non-commercially.",
+      "quote": "Price Paid Data is released under the Open Government Licence (OGL).",
+      "url": "https://www.gov.uk/government/statistical-data-sets/price-paid-data-downloads"
+    },
+    {
+      "claim": "The OGL does not extend to the Royal Mail / Ordnance Survey address data embedded in the file, so those fields must not be redistributed as part of an open release.",
+      "quote": "OGL does not cover the use of third party rights, which we are not authorised to license.",
+      "url": "https://www.gov.uk/government/statistical-data-sets/price-paid-data-downloads"
+    },
+    {
+      "claim": "A single fixed attribution statement is mandatory for any use or publication.",
+      "quote": "Contains HM Land Registry data \u00a9 Crown copyright and database right 2021. This data is licensed under the Open Government Licence v3.0.",
+      "url": "https://www.gov.uk/government/statistical-data-sets/price-paid-data-downloads"
+    },
+    {
+      "claim": "Territorial scope is England and Wales only.",
+      "quote": "Price Paid Data tracks property sales in England and Wales submitted to HM Land Registry for registration.",
+      "url": "https://www.gov.uk/guidance/about-the-price-paid-data"
+    },
+    {
+      "claim": "Field definitions and code values are documented, including the Category A/B split used to build the population.",
+      "quote": "A = Standard Price Paid entry, includes single residential property sold for value.",
+      "url": "https://www.gov.uk/guidance/about-the-price-paid-data"
+    },
+    {
+      "claim": "Per-year CSV files covering 1 January to 31 December are published for direct download, with listed file sizes.",
+      "quote": "The files include standard and additional price paid data transactions received at HM Land Registry in the period from 1 January to 31 December for each year.",
+      "url": "https://www.gov.uk/government/statistical-data-sets/price-paid-data-yearly-file"
+    },
+    {
+      "claim": "OGL v3.0 grants redistribution and adaptation rights subject to attribution.",
+      "quote": "copy, publish, distribute and transmit the Information;",
+      "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    },
+    {
+      "claim": "OGL v3.0 itself carves out third-party rights the Information Provider cannot license, which is exactly the address-data position.",
+      "quote": "third party rights the Information Provider is not authorised to license;",
+      "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+  ],
+  "limitations": [
+    "Only the 16 documented transaction fields are usable once the address fields are withheld; there is no floor area, room count, condition, energy rating or neighbourhood variable, so attainable signal is limited and the task is deliberately hard.",
+    "Property identity is a normalised Postcode + PAON + SAON string, not a stable identifier; conversions of houses into flats, renumbering and mis-keyed addresses create both false matches and missed matches.",
+    "PPD excludes sales not for value, right-to-buy discounts, transfers between parties (for example on divorce), compulsory purchase and leases of seven years or less, so the population is not all housing transactions.",
+    "2020-2021 index sales are excluded by design, so eval and holdout straddle the pandemic; their 36-month label windows still overlap the 2021-2022 boom and the 2022-2023 slowdown.",
+    "A zero can mean the property did not sell or that a later sale had not been lodged by the October-2026 vintage; registration lag under-counts resales in the most recent label windows.",
+    "Current-vintage retrospective construction: the yearly files are monthly-updated snapshots, so historical rows reflect later corrections and late registrations and do not demonstrate what an operational system saw at the time.",
+    "The Royal Mail / Ordnance Survey address fields are used only for internal matching and are never redistributed; anyone rebuilding the dataset must obtain their own copy of PPD and rely on the separate permission for personal/non-commercial use or for providing residential property price information services.",
+    "England and Wales only; Scotland and Northern Ireland keep separate registers, so results do not transfer."
+  ],
+  "reason": "HM Land Registry Price Paid Data (PPD) is a free, no-account, directly downloadable bulk CSV release of every value-bearing residential sale in England and Wales, with published field definitions and a v3.0 Open Government Licence that expressly permits commercial and non-commercial reuse against one fixed attribution statement. It supports a genuine forward task whose label is not a field: a holding-period/turnover outcome that must be built by matching repeated sales of the same property, so it cannot be copied from a column. The one material rights constraint is that the embedded Royal Mail / Ordnance Survey address fields are outside the OGL and outside what HM Land Registry can license; the release therefore withholds those fields and publishes only OGL-covered transaction fields plus our derived label, which keeps redistribution clean while preserving the third-party position. England and Wales only, so territorial scope is explicit.",
+  "source": {
+    "attribution": "Contains HM Land Registry data \u00a9 Crown copyright and database right 2021. This data is licensed under the Open Government Licence v3.0.",
+    "citation": "",
+    "documentation_url": "https://www.gov.uk/guidance/about-the-price-paid-data",
+    "license": "Open Government Licence v3.0",
+    "publisher": "HM Land Registry (UK Government)",
+    "redistribution": true,
+    "terms_excerpt": "Under the OGL, HM Land Registry permits you to use the Price Paid Data for commercial or non-commercial purposes.",
+    "terms_url": "https://www.gov.uk/government/statistical-data-sets/price-paid-data-downloads",
+    "urls": [
+      "https://price-paid-data.publicdata.landregistry.gov.uk/pp-2018.csv",
+      "https://price-paid-data.publicdata.landregistry.gov.uk/pp-2019.csv",
+      "https://price-paid-data.publicdata.landregistry.gov.uk/pp-2022.csv",
+      "https://price-paid-data.publicdata.landregistry.gov.uk/pp-2023.csv"
+    ]
+  },
+  "task": {
+    "decision_user": "A mortgage servicer, housing-market analyst or conveyancing intermediary scoring each newly completed purchase for near-term turnover (voluntary-prepayment and churn) risk.",
+    "features": [
+      {
+        "availability": "Recorded on the transfer deed at completion and present on the index row.",
+        "evidence_url": "https://www.gov.uk/guidance/about-the-price-paid-data",
+        "meaning": "Sale price stated on the transfer deed in GBP, shipped as an integer amount.",
+        "name": "price"
+      },
+      {
+        "availability": "Captured for the same transaction at registration and present on the index row.",
+        "evidence_url": "https://www.gov.uk/guidance/about-the-price-paid-data",
+        "meaning": "Publisher code D detached, S semi-detached, T terraced, F flat or maisonette, O other.",
+        "name": "property_type"
+      },
+      {
+        "availability": "Captured for the same transaction at registration as old_new Y or N.",
+        "evidence_url": "https://www.gov.uk/guidance/about-the-price-paid-data",
+        "meaning": "1 when the publisher old_new flag is Y (newly built at this sale), 0 when N (established building).",
+        "name": "new_build"
+      },
+      {
+        "availability": "Captured for the same transaction at registration as duration F, L or U.",
+        "evidence_url": "https://www.gov.uk/guidance/about-the-price-paid-data",
+        "meaning": "Publisher duration code F freehold, L leasehold, U unknown.",
+        "name": "tenure"
+      },
+      {
+        "availability": "Derived from date_of_transfer as month-of-year 1-12.",
+        "evidence_url": "https://www.gov.uk/guidance/about-the-price-paid-data",
+        "meaning": "Month of year 1-12 of the Date of Transfer, used as a calendar-seasonality control; the full index date remains in the carried date_of_transfer column.",
+        "name": "transfer_month"
+      },
+      {
+        "availability": "Constructed from Category A PPD prices dated before the index month; the current-vintage snapshot does not prove an operational system had the same historical file at prediction time.",
+        "evidence_url": "https://www.gov.uk/guidance/about-the-price-paid-data",
+        "meaning": "Index sale price divided by the national median Category A price for the same property_type over the 12 months ending the month before the index month. NaN when no usable prior median exists; missing is not zero.",
+        "name": "price_to_trailing_type_median"
+      },
+      {
+        "availability": "Constructed from Category A PPD prices dated before the index month; the current-vintage snapshot does not prove an operational system had the same historical file at prediction time.",
+        "evidence_url": "https://www.gov.uk/guidance/about-the-price-paid-data",
+        "meaning": "Current 12-month type-specific national median divided by the previous 12-month median, minus 1, with both windows ending before the index month. NaN when a full prior window is unavailable; missing is not zero.",
+        "name": "trailing_type_price_trend"
+      }
+    ],
+    "outcome_horizon": "36 months from the index completion date.",
+    "population": "Category A (Standard Price Paid) PPD transactions in England and Wales whose Date of Transfer lies in the fixed train window 2018-01-01 to 2019-12-31, eval window 2022-01-01 to 2022-12-31, or holdout window 2023-01-01 to 2023-06-30; 2020-2021 index sales are excluded by rule. A row is the earliest eligible sale per normalised property key (upper-cased collapsed Postcode + PAON + optional SAON) within each split, after excluding any candidate with any PPD record for the same key in the 180 days before its transfer date. Postcode and PAON must be present. The label is 1 only if a later PPD record for the same key has a transfer date strictly after the index date and on or before the index date plus 36 months; otherwise 0 only when the release vintage covers the full horizon.",
+    "prediction_time": "The Date of Transfer (completion) of the index sale, shipped as the carried date_of_transfer time column. Only fields on that single transaction record plus national property-type medians computed from PPD sales dated before the first day of the index month are used.",
+    "question": "Will a residential property that has just been sold in England or Wales be sold again within 36 months?",
+    "simple_references": "Persistence is undefined for a one-off sale, so the controls are the property-type x tenure x calendar-month resale base rate, a price-decile x property-type base rate, and the overall 36-month resale rate. Any model must be compared against all three.",
+    "split_policy": "Fixed chronological boundaries on the index Date of Transfer: train 2018-01-01 to 2019-12-31; eval 2022-01-01 to 2022-12-31; holdout 2023-01-01 to 2023-06-30. 2020-2021 index sales are excluded by rule. No property contributes more than one row per split, and every feature is either on the index record or built from earlier months' national aggregates, so no train label can reach an eval or holdout row; no additional embargo is needed. The latest label window closes on 2026-06-30, inside the October-2026 vintage.",
+    "target": "1 if a later Price Paid Data record exists for the same property key (normalised Postcode + PAON + SAON) with a Date of Transfer strictly after the index date and no more than 36 months after it; 0 if no such record appears in the release vintage.",
+    "usefulness": "The label is not recorded anywhere: it requires resolving repeated sales of the same address and treating resale as a holding-period hazard. Turnover drives voluntary mortgage prepayment, stamp-duty receipts and local housing-supply monitoring, and the available predictors are deliberately weak, so the task tests whether transaction attributes and market context beat simple base rates rather than copying a column."
+  },
+  "title": "Will a home that has just sold in England and Wales be sold again within 36 months? Forward turnover prediction from HM Land Registry Price Paid Data",
+  "verdict": "ready"
+}

@@ -1,0 +1,93 @@
+{
+  "publisher-terms.snapshot": {
+    "url": "https://www.gov.uk/government/statistical-data-sets/price-paid-data-downloads",
+    "bytes": 131053,
+    "sha256": "b4ba81ffd424c73882ce52047d238a97f998e6f38ffbc0be998171ff0c1ae534",
+    "retrieved_at_unix": 1798361130.5173612,
+    "transport_attempts": 1
+  },
+  "publisher-documentation.snapshot": {
+    "url": "https://www.gov.uk/guidance/about-the-price-paid-data",
+    "bytes": 131552,
+    "sha256": "497d1a9e0bb38a03941a43663addd827d316ca49f3864d8e82584fec16917c4e",
+    "retrieved_at_unix": 1798361130.768194,
+    "transport_attempts": 1
+  },
+  "pp-2016.csv": {
+    "url": "https://price-paid-data.publicdata.landregistry.gov.uk/pp-2016.csv",
+    "bytes": 181690195,
+    "sha256": "37cb5754e3de545dd28db49565073a6a9499083a1cb4e9ce83141c920649134b",
+    "retrieved_at_unix": 1798361132.318734,
+    "transport_attempts": 1
+  },
+  "pp-2017.csv": {
+    "url": "https://price-paid-data.publicdata.landregistry.gov.uk/pp-2017.csv",
+    "bytes": 185364745,
+    "sha256": "39f2555d1418fcc26435a5543768b4649a7febed491633719ab60ad639f16ef5",
+    "retrieved_at_unix": 1798361133.318811,
+    "transport_attempts": 1
+  },
+  "pp-2018.csv": {
+    "url": "https://price-paid-data.publicdata.landregistry.gov.uk/pp-2018.csv",
+    "bytes": 180185473,
+    "sha256": "f9dfd8dc9714785436dcbba9f2396b0219533c220619deec68be77a388e46b86",
+    "retrieved_at_unix": 1798361134.3485332,
+    "transport_attempts": 1
+  },
+  "pp-2019.csv": {
+    "url": "https://price-paid-data.publicdata.landregistry.gov.uk/pp-2019.csv",
+    "bytes": 176130639,
+    "sha256": "e77bfc4feba75b107f5aad702a0b6f6ddf0f488ed75492eb99bfd94e6461194a",
+    "retrieved_at_unix": 1798361135.3889048,
+    "transport_attempts": 1
+  },
+  "pp-2020.csv": {
+    "url": "https://price-paid-data.publicdata.landregistry.gov.uk/pp-2020.csv",
+    "bytes": 156407216,
+    "sha256": "b9d08cf0ce25b1cf172cae5092e729d2264e41178de36c62cf26479a89b7e046",
+    "retrieved_at_unix": 1798361136.4357162,
+    "transport_attempts": 1
+  },
+  "pp-2021.csv": {
+    "url": "https://price-paid-data.publicdata.landregistry.gov.uk/pp-2021.csv",
+    "bytes": 223373659,
+    "sha256": "8193f1059d1e50817f99cca43002cadc1908fe2804b3608c869f1ddce81a4fa9",
+    "retrieved_at_unix": 1798361137.9044192,
+    "transport_attempts": 1
+  },
+  "pp-2022.csv": {
+    "url": "https://price-paid-data.publicdata.landregistry.gov.uk/pp-2022.csv",
+    "bytes": 187984456,
+    "sha256": "d40cbc334905ed6a188b09664959f720e58f7caca4495ba3771de5e8a28e9ef3",
+    "retrieved_at_unix": 1798361138.9359465,
+    "transport_attempts": 1
+  },
+  "pp-2023.csv": {
+    "url": "https://price-paid-data.publicdata.landregistry.gov.uk/pp-2023.csv",
+    "bytes": 150455790,
+    "sha256": "9cfc1761c021fd4c950c4be0cbfe0d7867f548fc1fbb48b7f6d15e4f6f9e27d5",
+    "retrieved_at_unix": 1798361139.633978,
+    "transport_attempts": 1
+  },
+  "pp-2024.csv": {
+    "url": "https://price-paid-data.publicdata.landregistry.gov.uk/pp-2024.csv",
+    "bytes": 162693950,
+    "sha256": "093d062dc909703ac987b9006608a36939a3a65c8c831aecb0043c92a5ba76e9",
+    "retrieved_at_unix": 1798361140.6610057,
+    "transport_attempts": 1
+  },
+  "pp-2025.csv": {
+    "url": "https://price-paid-data.publicdata.landregistry.gov.uk/pp-2025.csv",
+    "bytes": 174982097,
+    "sha256": "97cf4175e3d0ff45e7e989a10b57f97175e36e5f568fe85569b79dea10fabe5e",
+    "retrieved_at_unix": 1798361141.7803106,
+    "transport_attempts": 1
+  },
+  "pp-2026.csv": {
+    "url": "https://price-paid-data.publicdata.landregistry.gov.uk/pp-2026.csv",
+    "bytes": 92646790,
+    "sha256": "3ae110e7e0bbec48770d4a745f704c2a5bc49df91f9ddfd6b5c29e87f96dfc10",
+    "retrieved_at_unix": 1798361142.423069,
+    "transport_attempts": 1
+  }
+}
